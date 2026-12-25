@@ -25,7 +25,7 @@
 项目从 [P.O.D.S.](https://github.com/HXLH50K/PodsOnDroid) 独立延续而来，保留对上游项目的署名和源码声明。DamnPods 不是 Apple 官方软件，也不替代 Android 自身的蓝牙配对与 A2DP/HFP 音频链路。
 
 > [!IMPORTANT]
-> 当前版本为 **0.69**，是 DamnPods 的首个公开版本。基础功能以及**佩戴检测**、**固定空间音频**已由维护者在一台小米 **澎湃 OS 4** 设备与 **AirPods 5（无线充电版，固件 1.0.0）** 上完成功能验收；其他设备、系统版本与 AirPods 型号尚未验证。
+> 当前版本为 **0.69**，是 DamnPods 的首个公开版本。基础功能以及**佩戴检测**、**固定空间音频**已由维护者在一台小米 **澎湃 OS 4** 设备与 **AirPods Pro 3** 上完成功能验收；其他设备、系统版本与 AirPods 型号尚未验证。
 
 ## 核心能力
 
@@ -101,7 +101,7 @@
 | --- | --- |
 | Android | Android 15（API 35）或更高版本 |
 | 系统 | 小米澎湃 OS 4（已测试）；其他 ROM / 厂商未验证 |
-| 耳机 | AirPods 5 无线充电版，固件 1.0.0（已测试）；其他 AirPods 型号未验证 |
+| 耳机 | AirPods Pro 3（已测试）；其他 AirPods 型号未验证 |
 | 框架 | 支持 libxposed API 102 的模块框架 |
 | Root | 必需 |
 | 功能验收 | 佩戴检测、固定空间音频：已由维护者完成真机功能验收 |
@@ -127,8 +127,7 @@
    - 目标进程：`com.android.bluetooth`、`com.xiaomi.bluetooth`、`com.android.systemui`
    - 模块已声明静态作用域；如果框架没有自动应用，请手动勾选。
 4. 在 Android 蓝牙设置中配对 AirPods；不要同时启用其他 AirPods 控制模块，以免 hook 冲突。
-5. 如果从 P.O.D.S. 升级，请先卸载旧模块。两者 applicationId 不同，模块作用域需要重新选择。
-6. 首次打开 DamnPods 并确认模块自检状态；使用固定空间音频时请授予 Root 权限。
+5. 首次打开 DamnPods 并确认模块自检状态；使用固定空间音频时请授予 Root 权限。
 
 ## 构建
 

@@ -142,4 +142,4 @@ When hardware is needed, the requested workflow is to finish and verify the curr
 
 The English documents preserve confirmed decisions, engineering targets, and unverified boundaries. The original user-answer archive and former Git-history bundle exist outside the repository; upstream ancestry is intentionally absent from the DamnPods branch.
 
-This documentation work does not inspect signing secrets, generate keys, commit/push, install probes, or restart devices. Source import and private repository creation are established facts; concurrent build/migration work must supply its own results. The upstream [UI evidence summary](../design-qa.md) is not DamnPods acceptance.
+This documentation work does not inspect signing secrets, generate keys, commit/push, install probes, or restart devices. Source import and private repository creation are established facts; concurrent build/migration work must supply its own results. The upstream historical UI evidence is not DamnPods acceptance.

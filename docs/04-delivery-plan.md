@@ -282,7 +282,7 @@ This documentation pass does not run product tests, generate APKs/keys, change p
 
 ## 9. Measured baseline checkpoint
 
-Recorded: **2026-10-22**, from results supplied by the implementation coordinator. These are current baseline results, not the historical upstream UI runs in [design-qa.md](../design-qa.md), and not acceptance of the in-progress API migration or R01.
+Recorded: **2026-10-22**, from results supplied by the implementation coordinator. These are current baseline results, not the historical upstream UI runs, and not acceptance of the in-progress API migration or R01.
 
 | Check | Measured result | Boundary |
 | --- | --- | --- |
@@ -1480,21 +1480,9 @@ The most recent window is available in Connection diagnostics and its normal
 copy report; it is cleared with the manager on disconnect. The debug log tag is
 `PODS-ProtocolEvidence`, gated by build type rather than `BuildConfig.DEBUG`.
 
-The host script is read-only and retrieves matching records from the last two
-minutes using the device clock. It does not tail a fixed number of global log
-entries, which could lose evidence under unrelated log traffic:
-
-```powershell
-python -B tools\capture_protocol_evidence.py --serial $env:ANDROID_SERIAL --seconds 30 --output "$env:TEMP\pods-protocol-evidence.log"
-```
-
-Choose a new output name for each run. The script rejects repository-local output
-and existing files, accepts only the metadata grammar, deduplicates records, and
-stops at its deadline (at most 120 seconds) or 512 records. It does not clear logs,
-send broadcasts, open UI, reconnect, or write settings. Recent earlier windows
-may also be included; use their begin records/timestamps rather than treating
-everything as a reply to the latest action. Empty capture, ADB failures and
-timeouts are explicit failures; any partial output is not hardware acceptance.
+The standalone host-side protocol capture helper and its unit test were removed
+from the public source tree during release cleanup. The in-app bounded evidence
+window and its diagnostic report remain available.
 
 Validation covers the exact time/record limits, short-response exception,
 long-envelope suppression, sensitive-opcode exclusion, no optimistic ownership,

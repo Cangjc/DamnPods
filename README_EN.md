@@ -25,7 +25,7 @@
 The project is an independent continuation of [P.O.D.S.](https://github.com/HXLH50K/PodsOnDroid) by HXLH50K, with upstream attribution and source notices preserved. DamnPods is not Apple software and does not replace Android's own Bluetooth pairing or A2DP/HFP audio path.
 
 > [!IMPORTANT]
-> **0.69** is the first public DamnPods release. The base app and the **Wear Detection** and **fixed spatial audio** features have passed functional acceptance by the maintainer on a Xiaomi **HyperOS 4** phone with **AirPods 5 (wireless charging case, firmware 1.0.0)**. Other devices, ROMs, and AirPods models are unverified.
+> **0.69** is the first public DamnPods release. The base app and the **Wear Detection** and **fixed spatial audio** features have passed functional acceptance by the maintainer on a Xiaomi **HyperOS 4** phone with **AirPods Pro 3**. Other devices, ROMs, and AirPods models are unverified.
 
 ## Highlights
 
@@ -101,7 +101,7 @@ The project is an independent continuation of [P.O.D.S.](https://github.com/HXLH
 | --- | --- |
 | Android | Android 15 (API 35) or later |
 | OS | Xiaomi HyperOS 4 (tested); other ROMs and vendors unverified |
-| Earbuds | AirPods 5 wireless charging case, firmware 1.0.0 (tested); other AirPods models unverified |
+| Earbuds | AirPods Pro 3 (tested); other AirPods models unverified |
 | Framework | A module framework supporting libxposed API 102 |
 | Root | Required |
 | Functional acceptance | Wear Detection and fixed spatial audio passed maintainer functional acceptance on device |
@@ -127,8 +127,7 @@ The project is an independent continuation of [P.O.D.S.](https://github.com/HXLH
    - Target processes: `com.android.bluetooth`, `com.xiaomi.bluetooth`, `com.android.systemui`
    - The module declares static scopes. Select them manually if your framework does not apply them automatically.
 4. Pair your AirPods in Android Bluetooth settings. Do not enable another AirPods control module at the same time.
-5. If you are upgrading from P.O.D.S., uninstall the old module first. The application IDs differ, so module scopes must be selected again.
-6. Open DamnPods and check the module self-check status. Grant root access when using fixed spatial audio.
+5. Open DamnPods and check the module self-check status. Grant root access when using fixed spatial audio.
 
 ## Build
 

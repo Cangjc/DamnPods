@@ -566,8 +566,8 @@ acceptance is in section 9.2.
 
 ### 9.1 Assumptions
 
-The current test device is the user's rooted HyperOS 4 phone with AirPods 5 (wireless
-charging variant). The user operates the phone and earbuds. On 2026-12-25 the maintainer
+The current test device is the user's rooted HyperOS 4 phone with AirPods Pro 3. The user
+operates the phone and earbuds. On 2026-12-25 the maintainer
 reported functional acceptance passed for the release-polish changes and the existing
 wear-detection and fixed-spatial-audio features. Other devices, ROMs, and AirPods models
 remain unverified.
@@ -614,8 +614,7 @@ as of 2026-12-25:
   with a tested recovery path; the DPAPI password file alone is not portable to another
   Windows account or machine.
 - Completed locally: release notes prepared alongside the 0.69 release artifacts, including
-  the app-identity change and the need to uninstall the old P.O.D.S. build/reconfigure module
-  scopes where applicable, plus the separate-app-ID and certificate-change upgrade cautions.
+  the app-identity change and the separate-app-ID and certificate-change upgrade cautions.
 - Completed locally: documentation sync for `docs/10-battery-notification-spec.md` and the
   README version badges to `0.69`.
 - Pending: publication of tag `v0.69` and the GitHub Release.

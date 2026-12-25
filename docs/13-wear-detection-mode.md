@@ -531,7 +531,7 @@ covered by a test.
 - A long translated "Both earbuds removed" label does not clip or overlap the
   dropdown value.
 
-### 8.3 Device acceptance (user operates the phone and AirPods 5)
+### 8.3 Device acceptance (user operates the phone and AirPods Pro 3)
 
 - Upgrade from the current build with no saved mode: the selector shows
   One earbud removed and all existing Single-ear cases behave as before.
@@ -575,7 +575,7 @@ covered by a test.
    saved in one snapshot and the Bluetooth host applies a mode-only change.
 6. No root path, AACP setting, app service, exported command, new permission,
    or Xposed scope is added, and no feature outside ear detection regresses.
-7. The user has accepted the physical behavior on AirPods 5; code and screenshots
+7. The user has accepted the physical behavior on AirPods Pro 3; code and screenshots
    alone are not acceptance.
 
 ## 9. Planned files and documentation updates

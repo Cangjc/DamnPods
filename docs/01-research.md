@@ -56,7 +56,7 @@ These projects differ in scope, protocol coverage, and integration cost. A claim
 - UI, ordinary notifications, and system cards should share model identity, alias, and state provenance.
 - Restrict host-layout changes to verified owned entries and restore recycled views.
 
-Historical feature-comparison/issue-fix documents remain in the reference project and the external history backup, not the independent DamnPods branch. Relevant current code/tests and the [English historical UI summary](../design-qa.md) provide navigation. Historical problem sections are not a current defect list.
+Historical feature-comparison/issue-fix documents remain in the reference project and the external history backup, not the independent DamnPods branch. Relevant current code and tests provide navigation. Historical problem sections are not a current defect list.
 
 ### What not to copy blindly
 

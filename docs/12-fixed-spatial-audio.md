@@ -95,9 +95,8 @@ not as a stable public API.
 
 - Application ID `com.cangjc.damnpods`, retained namespace
   `moe.chenxy.hyperpods`, minimum Android 15. The test target is `houji` on
-  HyperOS 4 (`OS4.0.0.14.XNCCNXM`); the AirPods target is the AirPods 5
-  wireless-charging variant. Physical listening acceptance needs the user and
-  the AirPods.
+  HyperOS 4 (`OS4.0.0.14.XNCCNXM`); the AirPods target is the AirPods Pro 3.
+  Physical listening acceptance needs the user and the AirPods.
 - The app is an API-102-only libxposed module. It has no rootless path and no
   legacy Xposed fallback. Root is already accepted for narrowly scoped actions.
 - `app/src/main/AndroidManifest.xml:1-52` declares no app-side service. Its
@@ -470,7 +469,7 @@ No enable should be attempted during the probe stage.
 5. The feature is clearly described as global and root-only; both supported
    locales and the accessibility path are verified.
 6. The existing head-tracking and call-gesture behavior is regression-tested.
-7. Physical audible behavior with AirPods 5 is accepted by the user; API
+7. Physical audible behavior with AirPods Pro 3 is accepted by the user; API
    readback alone is not acceptance.
 
 ## 8. Implemented file and documentation changes
@@ -515,7 +514,7 @@ regression references.
    disabled marker while fixed spatialization is active, and do those values
    vary by route, call state, or system UI?
 3. **Audible effect:** does enabling the global Spatializer change playback
-   through AirPods 5 over A2DP on this ROM, and is the effect acceptable?
+   through AirPods Pro 3 over A2DP on this ROM, and is the effect acceptable?
 4. **Route guard:** is the AudioManager A2DP check reliable without new
    permissions, and what should happen during HFP calls or while the phone is
    playing to the speaker?
