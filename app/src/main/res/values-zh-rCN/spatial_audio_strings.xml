@@ -1,0 +1,18 @@
+<resources>
+    <string name="spatial_audio_title">固定空间音频</string>
+    <string name="spatial_audio_off">关闭 · 需要 Root；开启系统级固定空间音频。</string>
+    <string name="spatial_audio_on">已开启 · 固定空间音频（关闭头部追踪）· 需要 Root；系统级生效。</string>
+    <string name="spatial_audio_other">另一个空间音频模式正在生效。请先在系统设置中更改，再使用固定模式。</string>
+    <string name="spatial_audio_unavailable">状态不可用。</string>
+    <string name="spatial_audio_unknown">正在检查状态…</string>
+    <string name="spatial_audio_busy">正在处理…</string>
+    <string name="spatial_audio_retry">重试状态检查</string>
+    <string name="spatial_audio_error_root">Root 访问被拒绝、已取消，或辅助程序无法启动。</string>
+    <string name="spatial_audio_error_timeout">Root 命令超时。状态未知，请重试以检查。</string>
+    <string name="spatial_audio_error_unsupported">此系统未提供所需的系统空间音频控制。</string>
+    <string name="spatial_audio_error_unavailable">系统音频服务不可用。</string>
+    <string name="spatial_audio_error_failed">Root 命令执行失败。</string>
+    <string name="spatial_audio_error_mismatch">系统状态已变化。正在显示当前确认的状态。</string>
+    <string name="spatial_audio_error_parse">Root 辅助程序返回了意外响应。</string>
+    <string name="spatial_audio_error_route">启用固定空间音频前，请先连接蓝牙 A2DP 音频设备。</string>
+</resources>

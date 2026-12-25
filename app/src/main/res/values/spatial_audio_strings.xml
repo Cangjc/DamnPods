@@ -1,0 +1,18 @@
+<resources>
+    <string name="spatial_audio_title">Fixed Spatial Audio</string>
+    <string name="spatial_audio_off">Off · Requires root; turns on system-wide fixed spatial audio.</string>
+    <string name="spatial_audio_on">On · Fixed spatial audio (head tracking off) · Requires root; system-wide.</string>
+    <string name="spatial_audio_other">Another spatial audio mode is active. Change it in system settings before using fixed mode.</string>
+    <string name="spatial_audio_unavailable">Status unavailable.</string>
+    <string name="spatial_audio_unknown">Checking status…</string>
+    <string name="spatial_audio_busy">Working…</string>
+    <string name="spatial_audio_retry">Retry status check</string>
+    <string name="spatial_audio_error_root">Root access was denied, was cancelled, or the helper could not start.</string>
+    <string name="spatial_audio_error_timeout">The root command timed out. The state is unknown; retry to check.</string>
+    <string name="spatial_audio_error_unsupported">This system does not expose the required spatial audio controls.</string>
+    <string name="spatial_audio_error_unavailable">The system audio service is unavailable.</string>
+    <string name="spatial_audio_error_failed">The root command failed.</string>
+    <string name="spatial_audio_error_mismatch">The system state changed. Showing the current confirmed state.</string>
+    <string name="spatial_audio_error_parse">The root helper returned an unexpected response.</string>
+    <string name="spatial_audio_error_route">Connect a Bluetooth A2DP audio device before enabling fixed spatial audio.</string>
+</resources>
