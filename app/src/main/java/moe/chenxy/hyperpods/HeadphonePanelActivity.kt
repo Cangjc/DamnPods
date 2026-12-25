@@ -79,7 +79,7 @@ class HeadphonePanelActivity : ComponentActivity() {
         val density = resources.displayMetrics.density
         window.setBackgroundDrawable(GradientDrawable().apply {
             cornerRadius = 40 * density
-            setColor(if (enabled) Color.argb(105, 112, 112, 120) else Color.rgb(66, 66, 72))
+            setColor(if (enabled) Color.argb(105, 112, 112, 112) else Color.rgb(66, 66, 66))
             setStroke(density.toInt().coerceAtLeast(1), Color.argb(66, 255, 255, 255))
         })
         targetBackgroundBlur = if (enabled) (72 * density).toInt() else 0
@@ -267,6 +267,7 @@ private fun Panel(activity: HeadphonePanelActivity, maxHeightDp: Float) {
     var info by remember { mutableStateOf<AACPManager.Companion.AirPodsInformation?>(null) }
     var name by remember { mutableStateOf<String?>(null) }
     var battery by remember { mutableStateOf(BatteryParams()) }
+    var retainedCaseBattery by remember { mutableStateOf<Int?>(null) }
     var diagnostics by remember { mutableStateOf<Bundle?>(null) }
     var values by remember { mutableStateOf<Map<String, Int>>(emptyMap()) }
     var hostPending by remember { mutableStateOf(false) }
@@ -283,8 +284,10 @@ private fun Panel(activity: HeadphonePanelActivity, maxHeightDp: Float) {
                         name = intent.getStringExtra("device_name")
                     }
                     HyperPodsAction.ACTION_PODS_DISCONNECTED -> activity.requestClose()
-                    HyperPodsAction.ACTION_PODS_BATTERY_CHANGED ->
+                    HyperPodsAction.ACTION_PODS_BATTERY_CHANGED -> {
                         HyperPodsBroadcasts.readParcelable(intent, "status", BatteryParams::class.java)?.let { battery = it }
+                        retainedCaseBattery = CaseBatteryRetention.readExtra(intent)
+                    }
                     HyperPodsAction.ACTION_PODS_DIAGNOSTICS -> {
                         diagnostics = intent.getBundleExtra("diagnostics")
                         modeState = modeState.report(diagnostics?.getInt("noise_mode_reported", 0) ?: 0)
@@ -325,6 +328,7 @@ private fun Panel(activity: HeadphonePanelActivity, maxHeightDp: Float) {
         activity = activity,
         name = info?.name?.takeIf { it.isNotBlank() } ?: name,
         battery = battery,
+        retainedCaseBattery = retainedCaseBattery,
         model = model,
         diagnostics = diagnostics,
         modeState = modeState,

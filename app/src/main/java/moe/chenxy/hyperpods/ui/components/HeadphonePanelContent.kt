@@ -37,6 +37,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.CancellationException
 import moe.chenxy.hyperpods.R
 import moe.chenxy.hyperpods.utils.AirPodsBase
+import moe.chenxy.hyperpods.utils.CaseBatteryRetention
 import moe.chenxy.hyperpods.utils.PanelMediaVolume
 import moe.chenxy.hyperpods.utils.PanelModeState
 import moe.chenxy.hyperpods.utils.StatusFreshness
@@ -52,6 +53,7 @@ internal fun HeadphonePanelContent(
     activity: Activity,
     name: String?,
     battery: BatteryParams,
+    retainedCaseBattery: Int? = null,
     model: AirPodsBase?,
     diagnostics: Bundle?,
     modeState: PanelModeState,
@@ -65,6 +67,8 @@ internal fun HeadphonePanelContent(
 ) {
     val closeLabel = stringResource(R.string.panel_close)
     val reportedBatteries = listOf(battery.left, battery.right, battery.case)
+    val displayedBattery = battery.copy(case = CaseBatteryRetention.displayedCase(
+        battery.case, retainedCaseBattery, diagnostics?.getString("connection")))
     val batteryKeys = listOf("left_battery_at", "right_battery_at", "case_battery_at")
     val stale = reportedBatteries.indices.any { index ->
         StatusFreshness.battery(reportedBatteries[index], diagnostics?.getLong(batteryKeys[index]) ?: 0,
@@ -85,7 +89,7 @@ internal fun HeadphonePanelContent(
                     colorFilter = ColorFilter.tint(PanelSecondary))
             }
         }
-        PanelBatteryRow(battery, model)
+        PanelBatteryRow(displayedBattery, model)
         if (stale) Text(stringResource(R.string.panel_battery_retained), fontSize = 12.sp,
             color = PanelSecondary, modifier = Modifier.padding(start = 8.dp, top = 4.dp))
         Box(Modifier.fillMaxWidth().height(172.dp), contentAlignment = Alignment.Center) {
@@ -159,7 +163,7 @@ private fun PanelNoise(state: PanelModeState, supported: Set<Int>, enabled: Bool
         Row(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             labels.indices.filter { it + 1 in supported }.forEach { index ->
                 val selected = state.reported == index + 1
-                val foreground = if (selected) Color(0xFF414147) else Color.White
+                val foreground = if (selected) Color(0xFF414141) else Color.White
                 Column(Modifier.weight(1f).clip(RoundedCornerShape(18.dp))
                     .background(if (selected) Color.White.copy(alpha = .92f) else Color.Transparent)
                     .selectable(selected, enabled = enabled, role = Role.RadioButton, onClick = { select(index + 1) })
@@ -262,7 +266,7 @@ private fun PanelVolume(activity: Activity, connected: Boolean) {
                     view.contentDescription = volumeLabel
                 })
             Image(painterResource(R.drawable.panel_volume), null, Modifier.padding(start = 12.dp).size(18.dp),
-                colorFilter = ColorFilter.tint(if ((reading?.level ?: 0) > 0) Color(0xFF55555A) else PanelSecondary))
+                colorFilter = ColorFilter.tint(if ((reading?.level ?: 0) > 0) Color(0xFF555555) else PanelSecondary))
         }
         val message = error ?: if (reading?.adjustable == false) R.string.panel_volume_fixed else null
         message?.let { Text(stringResource(it), color = PanelSecondary, fontSize = 12.sp) }

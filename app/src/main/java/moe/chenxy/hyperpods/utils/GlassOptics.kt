@@ -54,12 +54,12 @@ internal object GlassOptics {
             float3 scene = float3(red, sample.g, blue);
             float luma = dot(scene, float3(0.2126, 0.7152, 0.0722));
             scene = mix(float3(luma), scene, 1.1);
-            float3 tint = mix(float3(0.98, 0.985, 1.0), float3(0.075, 0.10, 0.15), dark);
+            float3 tint = mix(float3(0.98, 0.985, 1.0), float3(0.098, 0.098, 0.098), dark);
             float veil = mix(0.68, 0.72, dark) * (1.0 - edge * 0.65);
             veil += mix((1.0 - luma) * 0.06, luma * 0.10, dark) * (1.0 - edge * 0.65);
             float3 color = mix(scene, tint, veil);
             float lensVeil = inside * (1.0 - lensEdge * 0.65) * 0.88;
-            color = mix(color, mix(float3(1.0), float3(0.10, 0.14, 0.21), dark), lensVeil);
+            color = mix(color, mix(float3(1.0), float3(0.137, 0.137, 0.137), dark), lensVeil);
             float2 light = normalize(float2((lightPosition / resolution.x - 0.5) * 0.7 - 0.3, -1.0));
             float rim = exp(-abs(outer.z + density * 0.65) / max(density * 0.7, 0.1));
             float specular = pow(max(dot(outer.xy, light), 0.0), 3.0) * rim;

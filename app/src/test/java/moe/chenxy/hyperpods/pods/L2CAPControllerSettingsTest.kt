@@ -67,6 +67,7 @@ class L2CAPControllerSettingsTest {
         AirPodsNotifications.BatteryNotification.reset()
         AirPodsNotifications.EarDetection.reset()
         field("batteryStateValid").set(controller, false)
+        field("retainedCaseBatteryLevel").set(controller, null)
         field("earDetectionStateValid").set(controller, false)
         field("conversationPhoneVolume").set(controller, true)
         field("lowBatterySettings").set(controller, LowBatterySettings())
@@ -511,6 +512,33 @@ class L2CAPControllerSettingsTest {
         assertEquals(82, controller.currentBatteryParams.left!!.battery)
         manager.receivePacket(left.copyOf().apply { this[10] = 4 })
         assertFalse(controller.currentBatteryParams.left!!.isConnected)
+    }
+
+    @Test fun retainedCaseLevelTracksFreshReportsAndClearsOnTeardown() {
+        field("mContext").set(controller, null)
+        val withCase = byteArrayOf(4, 0, 4, 0, 4, 0, 2,
+            4, 1, 80, 2, 0, 8, 1, 55, 1, 0)
+        manager.receivePacket(withCase)
+        assertEquals(55, field("retainedCaseBatteryLevel").get(controller))
+        assertEquals(55, controller.currentBatteryParams.case!!.battery)
+
+        val caseDisconnected = byteArrayOf(4, 0, 4, 0, 4, 0, 1, 8, 1, 55, 4, 0)
+        manager.receivePacket(caseDisconnected)
+        assertFalse(controller.currentBatteryParams.case!!.isConnected)
+        assertEquals("A lost case link must not erase the retained level",
+            55, field("retainedCaseBatteryLevel").get(controller))
+
+        val caseNotReady = byteArrayOf(4, 0, 4, 0, 4, 0, 1, 8, 1, 30, 3, 0)
+        manager.receivePacket(caseNotReady)
+        assertEquals(55, field("retainedCaseBatteryLevel").get(controller))
+
+        val freshCase = byteArrayOf(4, 0, 4, 0, 4, 0, 2,
+            4, 1, 80, 2, 0, 8, 1, 42, 2, 0)
+        manager.receivePacket(freshCase)
+        assertEquals(42, field("retainedCaseBatteryLevel").get(controller))
+
+        controller.disconnectedPod(ContextWrapper(null), device)
+        assertNull(field("retainedCaseBatteryLevel").get(controller))
     }
 
     @Test fun disconnectAbandonsTheOffPrerequisiteAndCannotSendALateModeCommand() {

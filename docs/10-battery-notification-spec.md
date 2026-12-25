@@ -49,7 +49,7 @@ These observations identify implementation work, **not the proven cause of the f
 | --- | --- |
 | BN-01 | The inherited HyperPods persistent island and ordinary status notification must not appear. |
 | BN-02 | A real headphone connection produces the new battery island for **five seconds**, displaying left and right batteries. |
-| BN-03 | Two editable thresholds: **Low**, default **20%**, and **Medium**, default **50%**. Each ear independently uses green above Medium, red below Low, and yellow between them. |
+| BN-03 | Two editable thresholds: **Low**, default **20%**, and **Medium**, default **50%**. Each ear independently uses white above Medium, red below Low, and yellow between them. |
 | BN-04 | Independent **Low battery reminder** and **Medium battery reminder** switches. An ear's battery falling to a threshold produces one battery report, not a new report for each subsequent 1% decrease. |
 | BN-05 | A connection's initial reading at/below a threshold must not generate a threshold reminder. It establishes a baseline only. |
 
@@ -100,7 +100,7 @@ For a valid ear battery `b`, Low `L`, and Medium `M`:
 ```text
 b < L        -> Red
 L <= b <= M  -> Yellow
-b > M        -> Green
+b > M        -> White
 unknown      -> Neutral, "--"
 ```
 
@@ -110,12 +110,12 @@ This follows the user's strict wording **below Low / above Medium**. With defaul
 | --- | --- |
 | 0%, 19% | Red |
 | 20%, 21%, 49%, 50% | Yellow |
-| 51%, 100% | Green |
+| 51%, 100% | White |
 | Missing, invalid, offline | Neutral `--`, never 0% |
 
 A low reminder can therefore fire at **20% while that ear is still yellow**. The crossing predicate and the strict color boundary are different requirements; do not silently change red to `b <= L`.
 
-Left and right are evaluated independently: `L 18% / R 72%` means a red left indicator and green right indicator. Do not color both according to their minimum, average, primary ear or most recent report.
+Left and right are evaluated independently: `L 18% / R 72%` means a red left indicator and white right indicator. Do not color both according to their minimum, average, primary ear or most recent report.
 
 Use semantic color tokens with light/dark contrast checks; retain readable percentage text and explicit left/right labels so color is not the only information channel. Do not bake text into product artwork or pretend a single-color string satisfies independent coloring.
 
@@ -337,10 +337,10 @@ Unless a row overrides it, use Low 20 / Medium 50, both switches on, valid fresh
 
 | ID | Input / action | Required result |
 | --- | --- | --- |
-| BAT-01 | Real connection; L80/R65 available | One dual-ear connection island, both green, five visible seconds; no persistent remainder |
+| BAT-01 | Real connection; L80/R65 available | One dual-ear connection island, both white, five visible seconds; no persistent remainder |
 | BAT-02 | Connection at L15/R45 | One connection island, left red/right yellow; zero threshold reminders |
 | BAT-03 | Initial L20/R50 | Both yellow; neither initial threshold produces a reminder |
-| BAT-04 | Render 19/20/50/51/0/100/unknown | Red/yellow/yellow/green/red/green/neutral respectively |
+| BAT-04 | Render 19/20/50/51/0/100/unknown | Red/yellow/yellow/white/red/white/neutral respectively |
 | BAT-05 | Swap L18/R72 to L72/R18 | Colors follow each ear, not min/average/primary position |
 | BAT-06 | L51 -> 50 -> 49 -> 48; R70 | One Medium event for left, no later 1% events; card shows both ears |
 | BAT-07 | L21 -> 20 -> 19 -> 18 | One Low event at20; yellow at20, red at19; no new event for that color change |

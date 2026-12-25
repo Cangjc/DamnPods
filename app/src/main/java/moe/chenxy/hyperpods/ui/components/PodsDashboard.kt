@@ -31,7 +31,6 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.platform.LocalDensity
@@ -54,6 +53,7 @@ import moe.chenxy.hyperpods.utils.FloatingDockLayout
 import moe.chenxy.hyperpods.pods.EarDetectionStatus
 import moe.chenxy.hyperpods.pods.NoiseControlMode
 import moe.chenxy.hyperpods.utils.AirPodsBase
+import moe.chenxy.hyperpods.utils.CaseBatteryRetention
 import moe.chenxy.hyperpods.utils.StatusFreshness
 import moe.chenxy.hyperpods.utils.data.BatteryParams
 import moe.chenxy.hyperpods.utils.data.EarDetectionParams
@@ -84,12 +84,8 @@ fun DashboardGroup(modifier: Modifier = Modifier, content: @Composable ColumnSco
 }
 
 @Composable
-fun DashboardHero(ready: Boolean, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
-    val dark = MiuixTheme.colorScheme.background.luminance() < .5f
-    val color = if (!ready) MiuixTheme.colorScheme.surface else
-        if (dark) Color(0xFF1C3933) else Color(0xFFE3F0EC)
-    Column(modifier.fillMaxWidth().clip(RoundedCornerShape(32.dp)).background(color).padding(12.dp),
-        content = content)
+fun DashboardHero(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+    Column(modifier.fillMaxWidth().padding(12.dp), content = content)
 }
 
 @Composable
@@ -102,31 +98,51 @@ fun DashboardSection(title: String) {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun DashboardBattery(params: BatteryParams, ears: EarDetectionParams, model: AirPodsBase?, diagnostics: Bundle? = null,
-    showUnknownCase: Boolean = false) {
-    val showCase = showUnknownCase || params.case?.let { it.isConnected && it.battery in 0..100 } == true
+    retainedCaseBattery: Int? = null) {
+    val connection = diagnostics?.getString("connection")
+    val displayedCase = CaseBatteryRetention.displayedCase(params.case, retainedCaseBattery, connection)
+    val retainedCase = CaseBatteryRetention.isRetained(params.case, retainedCaseBattery, connection)
     Box(Modifier.fillMaxWidth().height(148.dp), contentAlignment = Alignment.Center) {
         Image(painterResource(model?.budsRes ?: R.drawable.dashboard_headphones), null,
             Modifier.size(if (model == null) 64.dp else 140.dp),
             colorFilter = if (model == null) ColorFilter.tint(MiuixTheme.colorScheme.onSurfaceVariantSummary) else null)
     }
-    FlowRow(Modifier.fillMaxWidth().padding(bottom = 4.dp),
-        maxItemsInEachRow = if (LocalDensity.current.fontScale > 1.3f) 2 else 3,
-        horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        BatteryColumn(params.left, ears.left, model?.leftBudsRes ?: R.drawable.dashboard_headphones,
-            stringResource(R.string.dashboard_left), Modifier.weight(1f), diagnostics, "left_battery_at", model == null)
-        BatteryColumn(params.right, ears.right, model?.rightBudsRes ?: R.drawable.dashboard_headphones,
-            stringResource(R.string.dashboard_right), Modifier.weight(1f), diagnostics, "right_battery_at", model == null)
-        if (showCase) BatteryColumn(params.case, null, model?.caseRes ?: R.drawable.airpods_pro_case_notification,
-            stringResource(R.string.dashboard_case), Modifier.weight(1f), diagnostics, "case_battery_at", model == null)
+    val oneRow = LocalDensity.current.fontScale <= 1.3f
+    Column(Modifier.fillMaxWidth().padding(bottom = 4.dp).clip(RoundedCornerShape(20.dp))
+        .background(MiuixTheme.colorScheme.surface)) {
+        if (oneRow) {
+            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
+                BatteryColumn(params.left, ears.left, model?.leftBudsRes ?: R.drawable.dashboard_headphones,
+                    stringResource(R.string.dashboard_left), Modifier.weight(1f), diagnostics, "left_battery_at", model == null)
+                Box(Modifier.width(1.dp).fillMaxHeight().background(MiuixTheme.colorScheme.dividerLine))
+                BatteryColumn(params.right, ears.right, model?.rightBudsRes ?: R.drawable.dashboard_headphones,
+                    stringResource(R.string.dashboard_right), Modifier.weight(1f), diagnostics, "right_battery_at", model == null)
+                Box(Modifier.width(1.dp).fillMaxHeight().background(MiuixTheme.colorScheme.dividerLine))
+                BatteryColumn(displayedCase, null, model?.caseRes ?: R.drawable.airpods_pro_case_notification,
+                    stringResource(R.string.dashboard_case), Modifier.weight(1f), diagnostics, "case_battery_at",
+                    model == null, retained = retainedCase)
+            }
+        } else {
+            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
+                BatteryColumn(params.left, ears.left, model?.leftBudsRes ?: R.drawable.dashboard_headphones,
+                    stringResource(R.string.dashboard_left), Modifier.weight(1f), diagnostics, "left_battery_at", model == null)
+                Box(Modifier.width(1.dp).fillMaxHeight().background(MiuixTheme.colorScheme.dividerLine))
+                BatteryColumn(params.right, ears.right, model?.rightBudsRes ?: R.drawable.dashboard_headphones,
+                    stringResource(R.string.dashboard_right), Modifier.weight(1f), diagnostics, "right_battery_at", model == null)
+            }
+            Box(Modifier.fillMaxWidth().height(1.dp).background(MiuixTheme.colorScheme.dividerLine))
+            BatteryColumn(displayedCase, null, model?.caseRes ?: R.drawable.airpods_pro_case_notification,
+                stringResource(R.string.dashboard_case), Modifier.fillMaxWidth(), diagnostics, "case_battery_at",
+                model == null, retained = retainedCase)
+        }
     }
 }
 
 @Composable
 private fun BatteryColumn(params: PodBatteryParams?, ear: Byte?, image: Int, title: String, modifier: Modifier,
-    diagnostics: Bundle?, timeKey: String, generic: Boolean) {
+    diagnostics: Bundle?, timeKey: String, generic: Boolean, retained: Boolean = false) {
     val available = params?.isConnected == true && params.battery in 0..100
-    Column(modifier.clip(RoundedCornerShape(20.dp))
-        .background(MiuixTheme.colorScheme.onSurface.copy(alpha = .055f)).padding(horizontal = 8.dp, vertical = 12.dp),
+    Column(modifier.padding(horizontal = 8.dp, vertical = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             Image(painterResource(image), null, modifier = Modifier.size(18.dp),
@@ -135,33 +151,35 @@ private fun BatteryColumn(params: PodBatteryParams?, ear: Byte?, image: Int, tit
         }
         Row(Modifier.padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            IconBattery(available, params?.isCharging == true)
+            IconBattery(available && !retained, params?.isCharging == true && !retained)
             Text(if (available) "${params!!.battery}%" else "—",
                 fontSize = 19.sp, lineHeight = 25.sp, fontWeight = FontWeight.Medium)
         }
-        val wear = StatusFreshness.wear(diagnostics?.getBoolean("wear") == true,
-            diagnostics?.getLong("wear_report_at") ?: 0, diagnostics?.getString("connection"))
-        val status = when {
-            params?.isConnected != true -> R.string.dashboard_unavailable
-            params.isCharging -> R.string.dashboard_charging
-            ear == null -> R.string.dashboard_connected
-            wear == StatusFreshness.State.UNKNOWN -> R.string.settings_reading
-            ear == EarDetectionStatus.IN_EAR -> R.string.dashboard_wearing
-            ear == EarDetectionStatus.IN_CASE || params.isInCase -> R.string.dashboard_in_case
-            ear.toInt() !in 0..3 -> R.string.settings_reading
-            else -> R.string.dashboard_out_of_ear
+        if (!retained) {
+            val wear = StatusFreshness.wear(diagnostics?.getBoolean("wear") == true,
+                diagnostics?.getLong("wear_report_at") ?: 0, diagnostics?.getString("connection"))
+            val status = when {
+                params?.isConnected != true -> R.string.dashboard_unavailable
+                params.isCharging -> R.string.dashboard_charging
+                ear == null -> R.string.dashboard_connected
+                wear == StatusFreshness.State.UNKNOWN -> R.string.settings_reading
+                ear == EarDetectionStatus.IN_EAR -> R.string.dashboard_wearing
+                ear == EarDetectionStatus.IN_CASE || params.isInCase -> R.string.dashboard_in_case
+                ear.toInt() !in 0..3 -> R.string.settings_reading
+                else -> R.string.dashboard_out_of_ear
+            }
+            Text(if (ear != null && wear == StatusFreshness.State.RETAINED && params?.isConnected == true)
+                stringResource(R.string.freshness_last_wear, stringResource(status)) else stringResource(status), fontSize = 12.sp, lineHeight = 16.sp,
+                color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+                modifier = Modifier.padding(top = 5.dp))
+            val at = diagnostics?.getLong(timeKey) ?: 0
+            val freshness = StatusFreshness.battery(params, at, diagnostics?.getString("connection"))
+            // Exact report times remain in diagnostics. Only stale data needs a daily-use warning.
+            if (freshness == StatusFreshness.State.RETAINED) Text(stringResource(R.string.freshness_retained,
+                SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(Date(at))),
+                fontSize = 10.sp, lineHeight = 14.sp, color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+                modifier = Modifier.padding(top = 3.dp))
         }
-        Text(if (ear != null && wear == StatusFreshness.State.RETAINED && params?.isConnected == true)
-            stringResource(R.string.freshness_last_wear, stringResource(status)) else stringResource(status), fontSize = 12.sp, lineHeight = 16.sp,
-            color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
-            modifier = Modifier.padding(top = 5.dp))
-        val at = diagnostics?.getLong(timeKey) ?: 0
-        val freshness = StatusFreshness.battery(params, at, diagnostics?.getString("connection"))
-        // Exact report times remain in diagnostics. Only stale data needs a daily-use warning.
-        if (freshness == StatusFreshness.State.RETAINED) Text(stringResource(R.string.freshness_retained,
-            SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(Date(at))),
-            fontSize = 10.sp, lineHeight = 14.sp, color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
-            modifier = Modifier.padding(top = 3.dp))
     }
 }
 

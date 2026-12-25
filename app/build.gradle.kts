@@ -14,6 +14,19 @@ val sourceRevision = providers.exec {
     isIgnoreExitValue = true
 }.standardOutput.asText.get().trim().takeIf { it.matches(Regex("[0-9a-f]{8}")) } ?: "local"
 
+val releaseStoreFile = providers.environmentVariable("DAMNPODS_RELEASE_STORE_FILE").orNull
+val releaseStorePassword = providers.environmentVariable("DAMNPODS_RELEASE_STORE_PASSWORD").orNull
+val releaseKeyAlias = providers.environmentVariable("DAMNPODS_RELEASE_KEY_ALIAS").orNull
+val releaseKeyPassword = providers.environmentVariable("DAMNPODS_RELEASE_KEY_PASSWORD").orNull
+val releaseSigningMissing = buildList {
+    if (releaseStoreFile.isNullOrBlank()) add("DAMNPODS_RELEASE_STORE_FILE")
+    if (releaseStorePassword.isNullOrBlank()) add("DAMNPODS_RELEASE_STORE_PASSWORD")
+    if (releaseKeyAlias.isNullOrBlank()) add("DAMNPODS_RELEASE_KEY_ALIAS")
+    if (releaseKeyPassword.isNullOrBlank()) add("DAMNPODS_RELEASE_KEY_PASSWORD")
+}
+val releaseSigningConfigured = releaseSigningMissing.isEmpty() &&
+    releaseStoreFile?.let { file(it).isFile } == true
+
 android {
     namespace = "moe.chenxy.hyperpods"
     compileSdk = 36
@@ -22,14 +35,25 @@ android {
         applicationId = "com.cangjc.damnpods"
         minSdk = 35
         targetSdk = 36
-        versionCode = 24
-        versionName = "0.2.5-beta"
+        versionCode = 69
+        versionName = "0.69"
         resourceConfigurations += listOf("en", "zh-rCN")
         buildConfigField("String", "BUILD_REVISION", "\"$sourceRevision\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         externalNativeBuild {
             cmake {
                 cppFlags += ""
+            }
+        }
+    }
+
+    signingConfigs {
+        if (releaseSigningConfigured) {
+            create("release") {
+                storeFile = file(releaseStoreFile!!)
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
             }
         }
     }
@@ -51,7 +75,7 @@ android {
         release {
             buildConfigField("String", "BUILD_INSTANCE", "\"$sourceRevision\"")
             // A release must never inherit the development signing key.
-            signingConfig = null
+            signingConfig = if (releaseSigningConfigured) signingConfigs.getByName("release") else null
             isMinifyEnabled = true
             isShrinkResources = true
             isDebuggable = false
@@ -103,6 +127,21 @@ android {
             path = file("src/main/cpp/CMakeLists.txt")
             version = "3.22.1"
         }
+    }
+}
+
+gradle.taskGraph.whenReady {
+    val releasePackageRequested = allTasks.any {
+        it.name == "packageRelease" || it.name == "assembleRelease" || it.name == "bundleRelease" ||
+            (it.name.startsWith("install") && it.name.contains("Release"))
+    }
+    if (releasePackageRequested && !releaseSigningConfigured) {
+        val missing = if (releaseSigningMissing.isNotEmpty()) {
+            "Missing: ${releaseSigningMissing.joinToString(", ")}"
+        } else {
+            "DAMNPODS_RELEASE_STORE_FILE does not point to a readable file."
+        }
+        throw GradleException("Release signing is not configured. $missing")
     }
 }
 

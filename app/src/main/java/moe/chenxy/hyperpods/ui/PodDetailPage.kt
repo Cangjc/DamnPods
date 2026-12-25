@@ -94,6 +94,7 @@ import top.yukonga.miuix.kmp.theme.MiuixTheme
 fun PodDetailPage(
     padding: PaddingValues,
     batteryParams: BatteryParams,
+    retainedCaseBattery: Int? = null,
     earDetectionParams: EarDetectionParams,
     earDetectionEnable: Boolean,
     onEarDetectionChanged: (Boolean) -> Unit,
@@ -218,8 +219,7 @@ fun PodDetailPage(
             ) {
                 if (page == 0) {
                     item(key = "home_header") {
-                        DashboardHero(diagnostics?.getBoolean("ready") == true,
-                            Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+                        DashboardHero(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
                             Row(Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Text(podsInfo?.name?.takeIf { it.isNotBlank() }
                                     ?: deviceName.takeIf { it.isNotBlank() } ?: "AirPods",
@@ -233,7 +233,7 @@ fun PodDetailPage(
                                 Text(stringResource(if (pendingSettings.isNotEmpty()) R.string.setting_pending else dashboardConnectionStatus(diagnostics)), fontSize = 13.sp, lineHeight = 18.sp,
                                     color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
                             }
-                            DashboardBattery(batteryParams, earDetectionParams, model, diagnostics)
+                            DashboardBattery(batteryParams, earDetectionParams, model, diagnostics, retainedCaseBattery)
                             if (model == null) Text(stringResource(R.string.settings_reading), fontSize = 13.sp)
                         }
                     }

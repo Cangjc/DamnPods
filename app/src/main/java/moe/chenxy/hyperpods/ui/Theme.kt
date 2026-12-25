@@ -14,8 +14,8 @@ fun AppTheme(
 ) {
     val darkTheme = isSystemInDarkTheme()
     val light = lightColorScheme(
-        primary = Color(0xFF006BE6), onPrimary = Color.White,
-        primaryVariant = Color(0xFF006BE6), onPrimaryVariant = Color.White,
+        primary = Color(0xFF4078EF), onPrimary = Color.White,
+        primaryVariant = Color(0xFF4078EF), onPrimaryVariant = Color.White,
         background = Color(0xFFF3F5F9), onBackground = Color(0xFF171D28),
         surface = Color.White, onSurface = Color(0xFF171717),
         surfaceVariant = Color(0xFFE9EEF7),
@@ -24,11 +24,11 @@ fun AppTheme(
         dividerLine = Color(0xFFECEEF1)
     )
     val dark = darkColorScheme(
-        primary = Color(0xFF6594FF), onPrimary = Color(0xFF101B31),
-        primaryVariant = Color(0xFF346BDD), onPrimaryVariant = Color.White,
-        background = Color.Black, surface = Color(0xFF222D3E),
-        onBackgroundVariant = Color(0xFFB3BED0), onSurfaceVariantSummary = Color(0xFFB3BED0),
-        surfaceVariant = Color(0xFF303E55), dividerLine = Color(0xFF3C495D)
+        primary = Color(0xFF4078EF), onPrimary = Color.White,
+        primaryVariant = Color(0xFF4078EF), onPrimaryVariant = Color.White,
+        background = Color.Black, surface = Color(0xFF242424),
+        onBackgroundVariant = Color(0xFFB3B3B3), onSurfaceVariantSummary = Color(0xFFB3B3B3),
+        surfaceVariant = Color(0xFF242424), dividerLine = Color(0xFF393939)
     )
     return MiuixTheme(
         colors = when (colorMode) {

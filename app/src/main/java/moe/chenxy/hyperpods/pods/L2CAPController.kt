@@ -37,6 +37,7 @@ import moe.chenxy.hyperpods.utils.HeadGestureCalls
 import moe.chenxy.hyperpods.utils.HeadTrackingStream
 import moe.chenxy.hyperpods.utils.HeadTrackingPreview
 import moe.chenxy.hyperpods.utils.Capability
+import moe.chenxy.hyperpods.utils.CaseBatteryRetention
 import moe.chenxy.hyperpods.utils.PodsSettings
 import moe.chenxy.hyperpods.utils.CustomEq
 import moe.chenxy.hyperpods.utils.CustomEqState
@@ -106,6 +107,7 @@ object L2CAPController {
     private var mShowedConnectedToast = false
     private var lastCaseConnected = false
     @Volatile private var batteryStateValid = false
+    private var retainedCaseBatteryLevel: Int? = null
     private var earDetectionStateValid = false
     private var speakerSwitchJob: Job? = null
     private var switchedToSpeaker = false
@@ -377,6 +379,7 @@ object L2CAPController {
     private fun changeUIBatteryStatus(status: BatteryParams) {
         Intent(HyperPodsAction.ACTION_PODS_BATTERY_CHANGED).apply {
             this.putExtra("status", status)
+            retainedCaseBatteryLevel?.let { putExtra(CaseBatteryRetention.EXTRA_LEVEL, it) }
             this.`package` = BuildConfig.APPLICATION_ID
             this.addFlags(Intent.FLAG_RECEIVER_FOREGROUND)
             HyperPodsBroadcasts.send(mContext, this)
@@ -1041,6 +1044,7 @@ object L2CAPController {
         val batteryParams = BatteryParams(left, right, case)
         currentBatteryParams = batteryParams
         batteryStateValid = left.isConnected || right.isConnected
+        CaseBatteryRetention.freshLevel(case, connectionState)?.let { retainedCaseBatteryLevel = it }
 
         // allow show toast again when case status from disconnected to active, it means pods put in the case again
         // The transient animation must never block the persistent settings entry
@@ -1651,6 +1655,7 @@ object L2CAPController {
         clearPendingSettings()
         resetConversationVolume()
         batteryStateValid = false
+        retainedCaseBatteryLevel = null
         earDetectionStateValid = false
         mShowedConnectedToast = false
         lastCaseConnected = false
@@ -1706,6 +1711,7 @@ object L2CAPController {
         mShowedConnectedToast = false
         lastCaseConnected = false
         batteryStateValid = false
+        retainedCaseBatteryLevel = null
         earDetectionStateValid = false
         AirPodsNotifications.BatteryNotification.reset()
         AirPodsNotifications.EarDetection.reset()

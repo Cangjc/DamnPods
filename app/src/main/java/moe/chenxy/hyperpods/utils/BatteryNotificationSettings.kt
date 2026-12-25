@@ -34,6 +34,6 @@ data class BatteryNotificationSettings(
         Band.UNKNOWN -> 0xffb0b4bd.toInt()
         Band.LOW -> 0xffff625b.toInt()
         Band.MEDIUM -> 0xffffd45a.toInt()
-        Band.HIGH -> 0xff5cdb91.toInt()
+        Band.HIGH -> 0xffffffff.toInt()
     }
 }

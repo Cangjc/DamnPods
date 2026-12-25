@@ -23,4 +23,21 @@ class BatteryNotificationSettingsTest {
         assertEquals(50, settings.mediumThreshold)
         assertFalse(settings.lowReminderEnabled)
     }
+
+    @Test fun highBandIsWhiteAndOtherBandsStayUnchanged() {
+        val settings = BatteryNotificationSettings(lowThreshold = 20, mediumThreshold = 50,
+            lowReminderEnabled = false)
+
+        assertEquals(0xffb0b4bd.toInt(), settings.color(null))
+        assertEquals(0xffb0b4bd.toInt(), settings.color(-1))
+        assertEquals(0xffb0b4bd.toInt(), settings.color(101))
+        assertEquals(0xffff625b.toInt(), settings.color(0))
+        assertEquals(0xffff625b.toInt(), settings.color(19))
+        assertEquals(0xffffd45a.toInt(), settings.color(20))
+        assertEquals(0xffffd45a.toInt(), settings.color(50))
+        assertEquals(0xffffffff.toInt(), settings.color(51))
+        assertEquals(0xffffffff.toInt(), settings.color(100))
+        assertEquals(BatteryNotificationSettings.Band.HIGH, settings.band(51))
+        assertEquals(BatteryNotificationSettings.Band.MEDIUM, settings.band(50))
+    }
 }

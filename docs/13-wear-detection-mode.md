@@ -1,13 +1,15 @@
 # 13 Wear detection mode
 
-**Version:** 1.2  
+**Version:** 1.3  
 **Date:** 2026-12-25  
-**Status:** Implemented -- device acceptance pending
+**Status:** Implemented -- functionally accepted by the maintainer on 2026-12-25; publication pending
 
 Revision 1.1 removes the Off selector option. The existing Automatic ear
 detection toggle is the only on/off control; the selector offers two modes.
 Revision 1.2 records implementation and local verification; device acceptance
 is still pending.
+Revision 1.3 records maintainer functional acceptance on the current HyperOS 4
+test device; publication is pending.
 
 This document proposes a two-position **Wear detection** selector for the
 existing Automatic ear detection feature. The selector sits in the existing
@@ -18,7 +20,8 @@ The feature changes phone-side policy only. AirPods continue to report ear
 status exactly as they do today: no AACP command, root access, Xposed hook,
 new permission, service, or sensor is added. This document specifies the
 semantics, state ownership, compatibility rules, failure cases, and tests that
-guide the implementation; this document does not claim on-device acceptance.
+guide the implementation. The maintainer reported functional acceptance passed
+on 2026-12-25; this document does not substitute for that device report.
 
 ## 1. Decision requested
 
@@ -618,11 +621,6 @@ Version 1.1 settles the previous open questions:
   that, mode changes are delivered by the existing settings path without
   restarting Bluetooth.
 
-Remaining for device acceptance:
-
-1. Copy review for the English and Simplified Chinese labels and summary.
-2. Visual review confirming that a visible but disabled selector while
-   detection is off is preferable to hiding it.
-3. Release-note wording for the one-time host reload.
-4. On-device validation on the current HyperOS 4 test device with the user's
-   AirPods 5.
+Maintainer-reported functional acceptance was passed on 2026-12-25. The device
+checks above remain the regression baseline; the one-time host reload note
+remains part of the release notes.

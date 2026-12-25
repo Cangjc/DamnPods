@@ -1,18 +1,21 @@
 # 12 Fixed spatial audio
 
-**Version:** 1.2
+**Version:** 1.3
 **Date:** 2026-12-25
-**Status:** Implemented — device acceptance pending
+**Status:** Implemented — functionally accepted by the maintainer on 2026-12-25; publication pending
 
 Revision 1.1 adds the autostart, reboot, and Xposed-hook independence
 clarification. The feature scope and inline placement decision are unchanged.
 Revision 1.2 records implementation and local verification; device acceptance
 is still pending.
+Revision 1.3 records maintainer functional acceptance on the current HyperOS 4
+test device; publication is pending.
 
 This document specifies an optional, root-only **fixed spatial audio** switch
 for AirPods audio. It records the intended architecture, the exact scope, and
 the bug review behind the implementation. The implementation follows this
-design; this document does not claim on-device acceptance.
+design. The maintainer reported functional acceptance passed on 2026-12-25; this
+document does not substitute for that device report.
 
 The design derives from a comparison with LibrePods 1.0.10-RC3, which contains
 a working fixed-mode Spatializer path and a larger head-tracked path. Only the
@@ -502,8 +505,9 @@ No changes were made to `hyperpods.cpp`, CMake, hook entry/scope files,
 
 ## 9. Open questions and gate records
 
-As of revision 1.2, the debug build and unit-test suite pass; no on-device gate
-has been executed.
+Revision 1.2 recorded passing debug builds and unit tests. The maintainer
+reported functional acceptance passed on 2026-12-25; the gate notes below remain
+regression references.
 
 1. **Read-only probe result:** which hidden methods/constants exist, and what
    are the baseline enabled/desired/actual values on `houji` HyperOS 4?

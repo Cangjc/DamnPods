@@ -8,7 +8,7 @@
     <a href="./README_EN.md">English</a>
   </p>
   <p>
-    <img src="https://img.shields.io/badge/version-0.2.5--beta-FF6B2C?style=flat-square" alt="Version">
+    <img src="https://img.shields.io/badge/version-0.69-FF6B2C?style=flat-square" alt="Version">
     <a href="https://github.com/Cangjc/DamnPods/stargazers"><img src="https://img.shields.io/github/stars/Cangjc/DamnPods?style=flat-square" alt="Stars"></a>
     <a href="https://github.com/Cangjc/DamnPods/issues"><img src="https://img.shields.io/github/issues/Cangjc/DamnPods?style=flat-square" alt="Issues"></a>
     <img src="https://img.shields.io/badge/Android-15%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 15+">
@@ -25,7 +25,7 @@
 The project is an independent continuation of [P.O.D.S.](https://github.com/HXLH50K/PodsOnDroid) by HXLH50K, with upstream attribution and source notices preserved. DamnPods is not Apple software and does not replace Android's own Bluetooth pairing or A2DP/HFP audio path.
 
 > [!IMPORTANT]
-> This is a **Beta**. The base app has been tested on a Xiaomi **HyperOS 4** phone with **AirPods 5 (wireless charging case, firmware 1.0.0)**. **Wear Detection** and **fixed spatial audio** pass local build and unit checks, but still need on-device validation. Other devices, ROMs, and AirPods models are unverified.
+> **0.69** is the first public DamnPods release. The base app and the **Wear Detection** and **fixed spatial audio** features have passed functional acceptance by the maintainer on a Xiaomi **HyperOS 4** phone with **AirPods 5 (wireless charging case, firmware 1.0.0)**. Other devices, ROMs, and AirPods models are unverified.
 
 ## Highlights
 
@@ -104,7 +104,7 @@ The project is an independent continuation of [P.O.D.S.](https://github.com/HXLH
 | Earbuds | AirPods 5 wireless charging case, firmware 1.0.0 (tested); other AirPods models unverified |
 | Framework | A module framework supporting libxposed API 102 |
 | Root | Required |
-| New features | Wear Detection and fixed spatial audio pass local checks and await on-device validation |
+| Functional acceptance | Wear Detection and fixed spatial audio passed maintainer functional acceptance on device |
 
 <details>
 <summary><b>Known limitations</b></summary>

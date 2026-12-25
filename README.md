@@ -8,7 +8,7 @@
     <a href="./README_EN.md">English</a>
   </p>
   <p>
-    <img src="https://img.shields.io/badge/version-0.2.5--beta-FF6B2C?style=flat-square" alt="Version">
+    <img src="https://img.shields.io/badge/version-0.69-FF6B2C?style=flat-square" alt="Version">
     <a href="https://github.com/Cangjc/DamnPods/stargazers"><img src="https://img.shields.io/github/stars/Cangjc/DamnPods?style=flat-square" alt="Stars"></a>
     <a href="https://github.com/Cangjc/DamnPods/issues"><img src="https://img.shields.io/github/issues/Cangjc/DamnPods?style=flat-square" alt="Issues"></a>
     <img src="https://img.shields.io/badge/Android-15%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 15+">
@@ -25,7 +25,7 @@
 项目从 [P.O.D.S.](https://github.com/HXLH50K/PodsOnDroid) 独立延续而来，保留对上游项目的署名和源码声明。DamnPods 不是 Apple 官方软件，也不替代 Android 自身的蓝牙配对与 A2DP/HFP 音频链路。
 
 > [!IMPORTANT]
-> 当前版本为 **Beta**。基础功能已在一台小米 **澎湃 OS 4** 设备与 **AirPods 5（无线充电版，固件 1.0.0）** 上测试。**佩戴检测**与**固定空间音频**已通过本地构建和单元测试，但仍需在真机上完成验收；其他设备、系统版本与 AirPods 型号尚未验证。
+> 当前版本为 **0.69**，是 DamnPods 的首个公开版本。基础功能以及**佩戴检测**、**固定空间音频**已由维护者在一台小米 **澎湃 OS 4** 设备与 **AirPods 5（无线充电版，固件 1.0.0）** 上完成功能验收；其他设备、系统版本与 AirPods 型号尚未验证。
 
 ## 核心能力
 
@@ -104,7 +104,7 @@
 | 耳机 | AirPods 5 无线充电版，固件 1.0.0（已测试）；其他 AirPods 型号未验证 |
 | 框架 | 支持 libxposed API 102 的模块框架 |
 | Root | 必需 |
-| 新功能 | 佩戴检测、固定空间音频：本地检查通过，等待真机验收 |
+| 功能验收 | 佩戴检测、固定空间音频：已由维护者完成真机功能验收 |
 
 <details>
 <summary><b>已知限制</b></summary>

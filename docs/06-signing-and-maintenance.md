@@ -1,5 +1,44 @@
 # 06 Signing, release delivery, and maintenance
 
+## 2026-12-25 DamnPods 0.69 release signing identity
+
+The first public release from this repository is version `0.69`. Before this identity was
+generated, no signing key or signing configuration existed for the 0.69 line.
+
+- Release application ID: `com.cangjc.damnpods`; debug application ID:
+  `com.cangjc.damnpods.debug`.
+- An independent PKCS12 release key was generated on 2026-12-25 with alias
+  `damnpods-release`, RSA 4096, `SHA256withRSA`, and validity 10000 days.
+- The key, public certificate, password, and non-secret metadata are stored in the
+  workspace-level `signing/` directory, outside this repository:
+  `damnpods-release.p12`, `damnpods-release-cert.pem`,
+  `damnpods-release-password.dpapi`, `signing-info.txt`, `README.md`, and
+  `Show-Password.ps1`.
+- Public certificate SHA-256:
+  `9D:85:17:4E:BC:6D:49:CE:F2:45:13:74:94:59:CE:D0:2F:90:5D:AD:48:B0:E2:15:D4:4B:5E:50:FA:23:34:85`.
+- The password is DPAPI-encrypted for the current Windows user. No password is recorded
+  here. The password file alone is not portable to another Windows account or machine;
+  an offline encrypted keystore/certificate backup and a tested recovery path are required
+  before publication.
+- The Gradle release-signing integration reads only external inputs:
+  `DAMNPODS_RELEASE_STORE_FILE`, `DAMNPODS_RELEASE_STORE_PASSWORD`,
+  `DAMNPODS_RELEASE_KEY_ALIAS`, and `DAMNPODS_RELEASE_KEY_PASSWORD`. Missing inputs, an
+  unreadable keystore path, or incomplete signing material make release packaging tasks
+  fail; they never fall back to the debug certificate.
+- CI remains test/debug-only and must not receive release secrets. Signing is a local
+  release step.
+
+The certificate `EB479AF1A543727D00152C6BA41DB237D38703AF08173272ED21BCBF7AB09FC2`
+recorded below belongs to the earlier 2026-10-24 signing identity, not to the 2026-12-25
+key. A build signed with that older certificate cannot update in place to a 0.69 APK signed
+with the new key. The dated sections below are retained as historical records.
+
+The 0.69 release APK has been built and verified locally with the certificate above
+(package `com.cangjc.damnpods`, versionName `0.69`, versionCode `69`, v2 signing, 16 KB
+alignment). The maintainer has reported functional acceptance passed on the current test
+device. Publication remains pending. See [First-release polish](14-first-release-polish.md)
+for the remaining key-backup and publication gates.
+
 ## 2026-10-24 0.2.2-beta publication authorization
 
 The user authorized committing/pushing the current changes and publishing the

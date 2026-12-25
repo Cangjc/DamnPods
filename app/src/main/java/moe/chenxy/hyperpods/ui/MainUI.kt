@@ -34,6 +34,7 @@ import moe.chenxy.hyperpods.ui.components.rememberAppPreferences
 import moe.chenxy.hyperpods.pods.NoiseControlMode
 import moe.chenxy.hyperpods.utils.AACPManager
 import moe.chenxy.hyperpods.utils.AppPreferences
+import moe.chenxy.hyperpods.utils.CaseBatteryRetention
 import moe.chenxy.hyperpods.utils.CustomEq
 import moe.chenxy.hyperpods.utils.CustomEqState
 import moe.chenxy.hyperpods.utils.HyperPodsBroadcasts
@@ -71,6 +72,7 @@ fun MainUI() {
     val earDetectionEnable = remember { mutableStateOf(initialPolicy.earDetection) }
     val earDetectionParams = remember { mutableStateOf(EarDetectionParams((-1).toByte(), (-1).toByte())) }
     val batteryParams = remember { mutableStateOf(BatteryParams()) }
+    val retainedCaseBattery = remember { mutableStateOf<Int?>(null) }
     val autoSwitchToSpeaker = remember { mutableStateOf(initialPolicy.switchSpeaker) }
     val wearDetectionMode = remember { mutableStateOf(initialPolicy.earDetectionMode) }
     val settings = remember { mutableStateMapOf<String, Int>() }
@@ -111,6 +113,7 @@ fun MainUI() {
 
                     HyperPodsAction.ACTION_PODS_BATTERY_CHANGED -> {
                         batteryParams.value = HyperPodsBroadcasts.readParcelable(p1, "status", BatteryParams::class.java) ?: return
+                        retainedCaseBattery.value = CaseBatteryRetention.readExtra(p1)
                     }
 
                     HyperPodsAction.ACTION_PODS_CONNECTED -> {
@@ -173,6 +176,7 @@ fun MainUI() {
                         pendingSettings = emptySet()
                         customEqState = CustomEqState()
                         settingFeedback.clear()
+                        retainedCaseBattery.value = null
                         if (p0 is MainActivity && !p1.getBooleanExtra("initialization_failed", false)) {
                             p0.finish()
                         }
@@ -258,6 +262,7 @@ fun MainUI() {
             canShowDetailPage = canShowDetailPage.value,
             deviceName = mainTitle.value,
             batteryParams = batteryParams.value,
+            retainedCaseBattery = retainedCaseBattery.value,
             earDetectionParams = earDetectionParams.value,
             earDetectionEnable = earDetectionEnable.value,
             onEarDetectionChanged = {
@@ -337,6 +342,7 @@ fun AppHorizontalPager(
     padding: PaddingValues,
     canShowDetailPage: Boolean,
     batteryParams: BatteryParams,
+    retainedCaseBattery: Int? = null,
     earDetectionParams: EarDetectionParams,
     earDetectionEnable: Boolean,
     onEarDetectionChanged: (Boolean) -> Unit,
@@ -392,6 +398,7 @@ fun AppHorizontalPager(
                                 customEqState = customEqState, onCustomEqChange = onCustomEqChange,
                                 padding = padding,
                                 batteryParams = batteryParams,
+                                retainedCaseBattery = retainedCaseBattery,
                                 earDetectionParams = earDetectionParams,
                                 earDetectionEnable = earDetectionEnable,
                                 onEarDetectionChanged = onEarDetectionChanged,
